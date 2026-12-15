@@ -1,4 +1,4 @@
-"""Enregistre un lot de QCM de chapitre rédigés en session."""
+"""Enregistre un lot de QCM de chapitre rédigés hors API."""
 import sys, json, argparse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -9,7 +9,7 @@ CLES_QUESTION = {"q", "choix", "reponse", "explication", "niveau", "page"}
 
 a = argparse.ArgumentParser()
 a.add_argument("--doc", required=True); a.add_argument("--file", required=True)
-a.add_argument("--model", default="claude-opus-5 (hors API)")
+a.add_argument("--model", default="hors API")
 a.add_argument("--force", action="store_true")
 a = a.parse_args()
 

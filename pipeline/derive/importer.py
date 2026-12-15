@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import DATA, pg  # noqa: E402
 
-MODELE_SESSION = "claude-opus-5 (hors API)"
+MODELE_SESSION = "hors API"
 NIL = "00000000-0000-0000-0000-000000000000"
 
 

@@ -7,7 +7,7 @@ from common import pg
 a = argparse.ArgumentParser()
 a.add_argument("--doc"); a.add_argument("--kind", required=True)
 a.add_argument("--file", required=True); a.add_argument("--level")
-a.add_argument("--chapter"); a.add_argument("--model", default="claude-opus-5 (hors API)")
+a.add_argument("--chapter"); a.add_argument("--model", default="hors API")
 a = a.parse_args()
 data = json.loads(Path(a.file).read_text())
 conn = pg()
