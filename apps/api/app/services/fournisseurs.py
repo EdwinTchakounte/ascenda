@@ -75,13 +75,14 @@ async def actifs() -> list[dict]:
     prets = []
     for l in lignes:
         cle = dechiffrer(l["cle_chiffree"])
-        if not cle:
+        modele = l["modele"] or (settings.agent_model if l["code"] == "anthropic" else "")
+        if not cle or not modele:
             continue
         prets.append({
-            "code": l["code"], "modele": l["modele"], "cle": cle,
+            "code": l["code"], "modele": modele, "cle": cle,
             "max_tokens": int(l["max_tokens_reponse"]),
         })
-    if not prets and settings.anthropic_api_key:
+    if not prets and settings.anthropic_api_key and settings.agent_model:
         prets = [{
             "code": "anthropic", "modele": settings.agent_model,
             "cle": settings.anthropic_api_key, "max_tokens": 1400,

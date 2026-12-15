@@ -40,7 +40,7 @@ create table if not exists fournisseur_ia (
 );
 
 insert into fournisseur_ia (code, libelle, modele, ordre) values
-  ('anthropic', 'Anthropic, Claude', 'claude-opus-5', 1),
+  ('anthropic', 'Anthropic', '', 1),
   ('openai',    'OpenAI, ChatGPT',   'gpt-5',         2)
 on conflict (code) do nothing;
 

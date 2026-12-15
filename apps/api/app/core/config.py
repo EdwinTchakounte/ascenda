@@ -40,7 +40,7 @@ class Settings(BaseSettings):
 
     # ---- agent
     anthropic_api_key: str = ""
-    agent_model: str = "claude-opus-5"
+    agent_model: str = ""   # sans valeur, seule la configuration en base fait foi
     agent_max_context_chunks: int = 8
     # Le modèle qui vectorise le corpus.
     embed_model: str = "intfloat/multilingual-e5-large"

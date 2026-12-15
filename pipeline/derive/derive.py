@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import pg, ROOT
 from schemas import SCHEMAS
 
-MODEL = "claude-opus-5"
+MODEL = os.getenv("DERIVE_MODEL") or os.getenv("AGENT_MODEL", "")
 PROMPT_VERSION = "v1"
 CTX_BUDGET = 320_000        # tokens de contexte alloués au pack par document
 
@@ -127,6 +127,8 @@ def save(conn, doc_id, chapter_id, kind, level, data, usage):
 
 # ------------------------------------------------------------------ exécution
 def client():
+    if not MODEL:
+        sys.exit("AGENT_MODEL (ou DERIVE_MODEL) n'est pas défini.")
     import anthropic
     return anthropic.Anthropic()
 
